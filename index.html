@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xiomun, Buku Menu</title>
+<style>
+:root{--bg:#F7F5F2;--card:#fff;--ink:#171717;--mute:#6f6a65;--accent:#A9532A;--dark:#2B1E16;--line:rgba(43,30,22,.08);--shadow:0 6px 20px rgba(43,30,22,.07);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:#e5ded6;color:var(--ink);min-height:100vh;display:grid;place-items:center}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;transition:transform .12s var(--ease),opacity .2s}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phone{position:relative;width:390px;height:844px;max-height:calc(100vh - 24px);overflow:hidden;background:var(--bg);border-radius:48px;box-shadow:0 0 0 8px #1c1917,0 30px 70px rgba(0,0,0,.25)}
+.scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:180px;scrollbar-width:none}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 20px 12px;background:var(--bg)}
+header .loc{flex:1}.loc b{font-size:19px;letter-spacing:-.4px}
+small{font-size:12px;color:var(--mute)}
+.ico{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+#q{display:none;width:calc(100% - 40px);margin:0 20px 12px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:16px}
+#q.on{display:block}
+.hero{margin:0 20px;height:148px;border-radius:24px;background:var(--dark);color:#fff;display:flex;overflow:hidden}
+.hero>div:first-child{padding:18px;flex:1}
+.hero em{font-style:normal;font-size:11px;font-weight:700;background:#F2C9A5;color:var(--dark);padding:4px 9px;border-radius:99px}
+.hero strong{display:block;font-size:22px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.5px}
+.hero p{font-size:12px;opacity:.75}
+.hero .art{width:130px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 6px;scrollbar-width:none}
+.chips button{flex:none;padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chips [aria-pressed=true]{background:var(--dark);color:#fff}
+h2{font-size:19px;letter-spacing:-.4px;margin:16px 20px 10px}
+.feat{display:flex;gap:14px;overflow-x:auto;padding:2px 20px 14px;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);transition:transform .12s var(--ease)}
+.card:has(.open:active){transform:scale(.97)}
+@media(hover:hover){.card:hover:not(:active){transform:translateY(-2px)}}
+.open{position:absolute;inset:0;border-radius:20px;z-index:1}
+.open:active{transform:none}
+.feat .card{flex:0 0 220px;padding:8px 8px 12px;scroll-snap-align:start}
+.feat .art{aspect-ratio:4/3;border-radius:14px}
+.feat h3{margin:10px 4px 2px}.feat small{margin:0 4px}
+.badge{position:absolute;top:16px;left:16px;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);padding:4px 8px;border-radius:99px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 0}
+h3{font-size:15px}
+.price{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.add{position:relative;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:21px;line-height:1;flex:none}
+#list{display:grid;gap:12px;padding:0 20px}
+#list .card{display:flex;gap:12px;padding:10px}
+#list .art{width:92px;height:104px;border-radius:14px;flex:none}
+.info{flex:1;min-width:0}.info p{font-size:12px;color:var(--mute);line-height:1.4;margin:3px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10.5px;font-weight:600;background:var(--bg);padding:3px 8px;border-radius:99px;margin-right:4px}
+.info .row{margin:6px 0 0}
+.art{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.55),transparent 45%),linear-gradient(140deg,var(--a),var(--b))}
+.art svg{width:58%;max-height:80%}
+.rv{animation:in .55s var(--ease) backwards;animation-delay:calc(var(--i)*50ms)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.empty{text-align:center;color:var(--mute);padding:28px}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.cta{background:var(--dark);color:#fff;border-radius:16px;padding:13px 18px;font-weight:700;font-size:14px}
+nav{position:absolute;z-index:4;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 8px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{font-size:11px;font-weight:600;color:var(--mute);display:grid;justify-items:center;gap:3px}
+nav button[aria-current]{color:var(--accent)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#back{position:absolute;inset:0;z-index:8;background:rgba(20,12,8,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#sheet{position:absolute;z-index:9;inset:auto 0 0;height:90%;display:flex;flex-direction:column;background:var(--bg);border-radius:28px 28px 0 0;overflow:hidden;transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}
+.opened #back{opacity:1;visibility:visible}.opened #sheet{transform:none;visibility:visible}
+#grab{position:absolute;z-index:3;inset:0 0 auto;height:44px;touch-action:none;cursor:grab}
+#grab::after{content:"";position:absolute;top:9px;left:calc(50% - 20px);width:40px;height:5px;border-radius:9px;background:rgba(150,140,132,.85)}
+#x{position:absolute;z-index:4;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:#fff;font-size:20px}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.photo{height:250px;overflow:hidden}
+#px,#px .art{height:100%}#px svg{width:40%}
+.opened #px .art{animation:zoom .9s var(--ease) both}
+@keyframes zoom{from{transform:scale(1.06)}}
+.detail{position:relative;background:var(--bg);border-radius:24px 24px 0 0;margin-top:-22px;padding:20px 20px 30px;min-height:420px}
+.opened .detail>*{animation:in .5s var(--ease) backwards;animation-delay:calc(180ms + var(--i)*50ms)}
+.detail h4{font-size:14px;margin:18px 0 8px}
+.detail p{font-size:14px;color:var(--mute);line-height:1.5;margin-top:6px}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#ebe6e0;border-radius:16px;padding:4px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));background:var(--card);border-radius:12px;box-shadow:var(--shadow);transform:translateX(calc(var(--s)*100%));transition:transform .4s var(--ease)}
+.seg button{position:relative;padding:10px 4px;font-size:13px;font-weight:600}
+.top{display:flex;justify-content:space-between;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;font-size:14px}
+.top input{width:20px;height:20px;accent-color:var(--accent)}
+#bot{visibility:hidden;position:absolute;z-index:6;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:62px;height:62px;filter:drop-shadow(0 8px 10px rgba(43,30,22,.3))}
+#bot svg{width:100%;animation:idle 3s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-4px)}}
+#bubble{position:absolute;z-index:5;right:14px;bottom:calc(156px + env(safe-area-inset-bottom));width:240px;padding:13px 15px;background:var(--card);border-radius:20px 20px 4px 20px;box-shadow:0 10px 30px rgba(43,30,22,.18);font-size:13.5px;line-height:1.45;text-align:left}
+#bubble,#chat{opacity:0;visibility:hidden;transform:scale(.7);transform-origin:bottom right;transition:transform .4s var(--ease),opacity .25s,visibility .4s}
+#bubble.on,#chat.on{opacity:1;visibility:visible;transform:none}
+#chat{position:absolute;z-index:7;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));height:min(520px,70%);display:flex;flex-direction:column;background:var(--bg);border-radius:24px;box-shadow:0 20px 60px rgba(43,30,22,.3);overflow:hidden}
+#chat header{position:static;padding:12px 14px;background:var(--dark);color:#fff}
+#chat header b{flex:1}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:10px 13px;border-radius:18px;background:var(--card);font-size:13.5px;line-height:1.45;align-self:flex-start;animation:in .35s var(--ease) backwards}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff}
+.pickm{display:block;width:100%;text-align:left;margin-top:7px;padding:9px 11px;border-radius:12px;background:var(--bg);font-weight:600}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;flex:none}
+#quick button{flex:none;padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+#send{display:flex;gap:8px;padding:8px 10px 10px}
+#send input{flex:1;min-width:0;background:var(--card);border-radius:14px;padding:10px 13px;font-size:16px}
+.rt{display:block;font-size:12px;font-weight:700;color:var(--accent);margin-top:2px}
+.stars{display:flex;gap:4px}
+.stars button{width:44px;height:44px;font-size:30px;color:#d5cdc4}
+.stars [aria-pressed=true]{color:#E0922F}
+h3,.price{overflow-wrap:anywhere}
+.row{flex-wrap:wrap;gap:6px}
+.hero{height:auto;min-height:148px}
+#chat{height:min(520px,calc(100% - 108px))}
+#bubble{max-width:calc(100% - 28px)}
+.promos{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+.promos .hero{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:6px;height:6px;border-radius:9px;background:#d5cdc4}
+.dots i.on{background:var(--accent);transform:scale(1.4)}
+@media(max-width:1023px),(max-height:500px){
+ .phone{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+}
+@media(min-width:600px) and (max-width:1023px),(min-width:600px) and (max-height:500px){
+ #list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{min-height:180px}.hero .art{width:40%}
+ #chat{left:auto;width:380px}
+ #sheet{left:50%;right:auto;width:560px;margin-left:-280px}
+ #cats,.chips{flex-wrap:wrap}
+}
+@media(max-width:359px){
+ header{padding-left:14px;padding-right:14px}
+ .promos{padding:0 14px;scroll-padding:0 14px}.hero .art{width:90px}
+ #list{padding:0 14px}#list .art{width:74px;height:92px}
+ .feat .card{flex-basis:190px}
+}
+@media(max-height:500px){
+ #chat{height:calc(100% - 16px);bottom:8px;z-index:7}
+ .photo{height:150px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="phone" id="app">
+<div id="page">
+ <div class="scroll" id="scroll">
+  <header>
+   <div class="loc"><b>Xiomun</b><br><small>Sukamakmur, Bogor • Open</small></div>
+   <button class="ico" id="find" aria-label="Cari menu"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </header>
+  <input id="q" type="search" placeholder="Cari kopi atau pastry" aria-label="Cari menu">
+  <div class="promos" id="promos" aria-label="Promo"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="chips" id="chips" aria-label="Kategori"></div>
+  <section id="featWrap"><h2>Best Seller</h2><div class="feat" id="feat"></div></section>
+  <h2 id="menuTitle">Menu</h2>
+  <div id="list"></div>
+ </div>
+ <button id="bubble">halo saya asisten xiomun, silahkan liat2 dulu jika butuh bantuan untuk rekomendasi kabari saya</button>
+ <button id="bot" aria-label="Chat dengan asisten Xiomun"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14V6" stroke="#2B1E16" stroke-width="3"/><circle cx="32" cy="6" r="4" fill="#A9532A"/><rect x="6" y="14" width="52" height="44" rx="20" fill="#2B1E16"/><rect x="13" y="23" width="38" height="24" rx="12" fill="#F7F5F2"/><circle cx="24" cy="33" r="3.5" fill="#2B1E16"/><circle cx="40" cy="33" r="3.5" fill="#2B1E16"/><path d="M27 40q5 4 10 0" fill="none" stroke="#A9532A" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+ <section id="chat" aria-label="Chat asisten Xiomun">
+  <header><b>Asisten Xiomun</b><button id="cx" aria-label="Tutup chat">✕</button></header>
+  <div id="msgs" aria-live="polite"></div>
+  <div id="quick"></div>
+  <form id="send"><input id="say" placeholder="Mau yang seperti apa?" aria-label="Pesan" autocomplete="off"><button class="cta">Kirim</button></form>
+ </section>
+ <nav class="glass" id="nav"></nav>
+</div>
+<div id="back"></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-label="Detail">
+ <div id="grab"></div><button id="x" aria-label="Tutup">×</button>
+ <div id="body"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app'), still=matchMedia('(prefers-reduced-motion: reduce)');
+const rp=v=>'Rp'+v.toLocaleString('id-ID');
+// nama, kategori, harga, deskripsi, rating (best seller: 4.7 ke atas), tag, warna1, warna2
+const M=[
+['Aren Latte','Espresso',32000,'Espresso, susu segar, dan gula aren.',4.9,'Iced / Hot','#e6b98c','#9a5a30'],
+['Flat White','Espresso',34000,'Double ristretto dengan microfoam lembut.',4.6,'Iced / Hot','#d9c2a8','#7b5a43'],
+['V60 Gayo','Manual Brew',38000,'Seduh manual, rasa jeruk dan cokelat.',4.8,'Iced / Hot','#c9906a','#4a2a1a'],
+['Japanese Kintamani','Manual Brew',40000,'Segar dan cerah, diseduh langsung di atas es.',4.5,'Iced','#d8a15f','#6d3b1f'],
+['Matcha Cloud','Matcha',39000,'Matcha dengan susu dan krim ringan.',4.9,'Iced / Hot','#cfe0a8','#6b8a45'],
+['Butter Croissant','Pastry',28000,'Berlapis, renyah, dipanggang tiap pagi.',4.7,'Vegetarian','#f4d9a4','#c5843c'],
+['Cinnamon Roll','Pastry',30000,'Kayu manis hangat dengan cream cheese.',4.6,'Vegetarian','#edc7a0','#a9653a'],
+['Dark Chocolate','Non-Coffee',35000,'Cokelat pekat 60% dengan susu.',4.7,'Iced / Hot','#b98b76','#4b2a22']
+].map((m,id)=>({id,name:m[0],cat:m[1],price:m[2],desc:m[3],rate:m[4],tag:m[5],a:m[6],b:m[7]}));
+
+const cup='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 38h46v22c0 30-46 30-46 0Z" fill="#fff"/><path d="M70 44c18-2 16 24-2 22" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="47" cy="39" rx="20" ry="5" fill="#8a5434"/><path d="M38 28c-6-8 6-10 0-18M56 28c-6-8 6-10 0-18" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/></svg>';
+const bun='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 68C16 18 84 18 92 68L74 76C66 58 34 58 26 76Z" fill="#b86b25"/><path d="M28 39l10 22M50 32v27M72 39 62 61" stroke="#f7d18e" stroke-width="5" stroke-linecap="round"/></svg>';
+const art=m=>`<div class="art" style="--a:${m.a};--b:${m.b}">${m.cat=='Pastry'?bun:cup}</div>`;
+const PROMO=[
+['Diskon 20%','Holiday Pairing','Latte + pastry, edisi Desember','#2B1E16','#e0a374','#8a4525',cup],
+['Beli 2 gratis 1','Jumat Aren Latte','Khusus setiap hari Jumat','#7A3418','#f0c48f','#b0602f',cup],
+['Paket Rp50.000','Sarapan Santai','Aren Latte + croissant, sebelum 11.00','#6B4A12','#f4d9a4','#c5843c',bun],
+['Diskon 15%','Promo Pelajar','Tunjukkan kartu pelajar atau mahasiswa','#34482A','#cfe0a8','#6b8a45',cup]
+];
+$('#promos').innerHTML=PROMO.map(([tag,t,d,bg,a,b,ic])=>`<section class="hero" style="background:${bg}"><div><em>${tag}</em><strong>${t}</strong><p>${d}</p></div><div class="art" style="--a:${a};--b:${b}">${ic}</div></section>`).join('');
+$('#dots').innerHTML=PROMO.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+const promos=$('#promos'), gap=()=>promos.children[1].offsetLeft-promos.children[0].offsetLeft;
+let slide=0, paused;
+promos.addEventListener('scroll',()=>{
+ slide=promos.scrollLeft+promos.clientWidth>=promos.scrollWidth-4?PROMO.length-1:Math.round(promos.scrollLeft/gap());
+ [...$('#dots').children].forEach((d,i)=>d.classList.toggle('on',i==slide));
+},{passive:true});
+promos.addEventListener('pointerdown',()=>paused=true);
+promos.addEventListener('wheel',()=>paused=true,{passive:true});
+setInterval(()=>{
+ if(!paused&&!still.matches) promos.scrollTo({left:(slide+1)%PROMO.length*gap(),behavior:'smooth'});
+},4500);
+
+let cat='All', lastFocus;
+const tags=m=>m.tag.split(' / ').map(t=>`<span class="tag">${t}</span>`).join('');
+const openBtn=m=>`<button class="open" data-open="${m.id}" aria-label="Lihat ${m.name}"></button>`;
+
+function render(){
+ const q=$('#q').value.toLowerCase(), items=M.filter(m=>(cat=='All'||m.cat==cat)&&m.name.toLowerCase().includes(q));
+ const best=items.filter(m=>m.rate>=4.7);
+ $('#featWrap').hidden=!best.length||!!q;
+ $('#feat').innerHTML=best.map((m,i)=>`<article class="card rv" style="--i:${i}">${openBtn(m)}${art(m)}<span class="badge">★ ${m.rate}</span><h3>${m.name}</h3><small>${m.cat}</small><div class="row"><span class="price">${rp(m.price)}</span></div></article>`).join('');
+ $('#menuTitle').textContent=cat=='All'?'Semua menu':cat;
+ $('#list').innerHTML=items.map((m,i)=>`<article class="card rv" style="--i:${i}">${openBtn(m)}${art(m)}<div class="info"><h3>${m.name}</h3><span class="rt">★ ${m.rate}</span><p>${m.desc}</p>${tags(m)}<div class="row"><span class="price">${rp(m.price)}</span></div></div></article>`).join('')||'<p class="empty">Menu tidak ditemukan. Coba kata lain.</p>';
+}
+
+$('#chips').innerHTML=['All','Espresso','Manual Brew','Matcha','Pastry','Non-Coffee'].map(c=>`<button data-cat="${c}" aria-pressed="${c=='All'}">${c}</button>`).join('');
+const icons=['M4 11 12 4l8 7v9H4Z','M5 6h14M5 12h14M5 18h9','M4 5h16v11H10l-5 4v-4H4Z'];
+$('#nav').innerHTML=['Home','Menu','Asisten'].map((t,i)=>`<button data-nav="${i}" ${i?'':'aria-current="page"'}><svg class="i" viewBox="0 0 24 24"><path d="${icons[i]}"/></svg>${t}</button>`).join('');
+
+const memo={};
+const mine=id=>{try{return memo[id]||+localStorage.getItem('rate'+id)||0}catch(e){return memo[id]||0}};
+function show(html){
+ lastFocus=document.activeElement;
+ $('#body').innerHTML=html; $('#body').scrollTop=0;
+ app.classList.add('opened'); $('#page').inert=true;
+ setTimeout(()=>$('#x').focus({preventScroll:true}),60);
+}
+function close(){
+ app.classList.remove('opened'); $('#page').inert=false;
+ $('#sheet').style.transform=''; lastFocus?.focus({preventScroll:true});
+}
+function detail(m){
+ const food=m.cat=='Pastry';
+ const row=(a,b)=>`<div class="top"><span>${a}</span><b class="price">${b}</b></div>`;
+ show(`<div class="photo"><div id="px">${art(m)}</div></div><div class="detail">
+ <div style="--i:0"><h2 style="margin:0">${m.name}</h2><p>${m.desc}</p></div>
+ <div style="--i:1"><h4>${m.cat} • ★ ${m.rate}</h4>${tags(m)}</div>
+ ${food?'':`<div style="--i:2"><h4>Ukuran</h4><div class="seg" style="--n:2;--s:0"><i></i><button data-size="0" aria-pressed="true">Regular</button><button data-size="1" aria-pressed="false">Large</button></div></div>`}
+ <div style="--i:3"><h4>Harga</h4><div class="top"><span>Per porsi</span><b class="price" id="pr" data-base="${m.price}">${rp(m.price)}</b></div></div>
+ <div style="--i:5"><h4>Rating kamu</h4><div class="stars">${[1,2,3,4,5].map(v=>`<button data-star="${v}" data-id="${m.id}" aria-label="${v} bintang" aria-pressed="${v<=mine(m.id)}">★</button>`).join('')}</div><p id="thx" aria-live="polite">${mine(m.id)?'Kamu memberi '+mine(m.id)+' bintang.':'Ketuk bintang untuk menilai.'}</p></div>
+ <div style="--i:4"><h4>Tambahan yang tersedia</h4>${food?row('Selai stroberi','+'+rp(5000))+row('Cream cheese','+'+rp(7000)):row('Extra shot','+'+rp(8000))+row('Oat milk','+'+rp(7000))}</div></div>`);
+}
+
+// asisten xiomun (jawaban berbasis kata kunci)
+const bot=$('#bot'), bubble=$('#bubble'), chat=$('#chat'), msgs=$('#msgs');
+let hide;
+function openChat(){
+ bubble.classList.remove('on'); chat.classList.add('on');
+ if(!msgs.children.length) say('Hai! Lagi pengen apa? Pilih di bawah atau ketik sendiri.');
+}
+const closeChat=()=>chat.classList.remove('on');
+function say(text,list=[],me){
+ const d=document.createElement('div');
+ d.className='msg'+(me?' me':''); d.textContent=text;
+ d.insertAdjacentHTML('beforeend',list.map(i=>`<button class="pickm" data-open="${i}">${M[i].name} • ${rp(M[i].price)}</button>`).join(''));
+ msgs.append(d); msgs.scrollTop=msgs.scrollHeight; return d;
+}
+const RULES=[
+ [/promo|diskon/,'Ada 4 promo: diskon 20% latte + pastry, beli 2 gratis 1 Aren Latte (Jumat), paket sarapan Rp50.000 sebelum 11.00, dan diskon 15% pelajar/mahasiswa.',[]],
+ [/tanpa kopi|non.?kopi|gak ngopi|nggak ngopi/,'Yang tanpa kopi:',[4,7]],
+ [/manis/,'Kalau suka manis:',[0,6,7]],
+ [/segar|dingin|es\b|iced/,'Yang dingin dan segar:',[3,4,0]],
+ [/pahit|kuat|strong/,'Buat yang suka rasa kopi kuat:',[1,2]],
+ [/lapar|cemil|makan|pastry|roti/,'Teman ngopi:',[5,6]],
+ [/hangat|panas|hujan/,'Yang enak diminum hangat:',[1,7,2]],
+ [/murah|hemat|budget/,'Yang paling ramah kantong:',[5,6,0]],
+ [/favorit|best|laris|rekomen|enak|bingung/,'Favorit di sini:',[0,4,5]]
+];
+function ask(text){
+ say(text,[],true);
+ const wait=say('Xiomun sedang mengetik…');
+ setTimeout(()=>{
+  wait.remove();
+  const r=RULES.find(r=>r[0].test(text.toLowerCase()));
+  r?say(r[1],r[2]):say('Aku belum paham. Coba: manis, segar, kopi kuat, tanpa kopi, cemilan, atau murah.');
+ },600);
+}
+$('#quick').innerHTML=['Rekomendasi','Promo','Manis','Segar','Kopi kuat','Tanpa kopi','Cemilan'].map(t=>`<button data-ask="${t}">${t}</button>`).join('');
+$('#send').onsubmit=e=>{e.preventDefault(); const v=$('#say').value.trim(); if(v){ask(v); $('#say').value='';}};
+bot.onclick=()=>chat.classList.contains('on')?closeChat():openChat();
+bubble.onclick=openChat; $('#cx').onclick=closeChat;
+
+// animasi masuk: muncul di tengah, lompat 2x, lalu ke pojok
+function greet(){
+ bubble.classList.add('on');
+ hide=setTimeout(()=>bubble.classList.remove('on'),9000);
+}
+function intro(){
+ bot.style.visibility='visible';
+ if(still.matches) return greet();
+ const p=app.getBoundingClientRect(), b=bot.getBoundingClientRect();
+ const x=p.left+p.width/2-(b.left+b.width/2), y=p.top+p.height*.55-(b.top+b.height/2);
+ const f=(offset,dx,dy,sx,sy=sx)=>({offset,transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`});
+ bot.animate([f(0,x,y,0),f(.12,x,y,2),f(.25,x,y-110,1.8,2.2),f(.37,x,y,2.3,1.7),f(.49,x,y-70,1.9,2.1),f(.6,x,y,2.2,1.8),f(.68,x,y,2),f(.84,x*.35,y*.3-130,1.3),f(.93,0,0,1.2,.8),f(1,0,0,1)],{duration:2600,easing:'ease-in-out'}).onfinish=greet;
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button'); if(!b) return;
+ const d=b.dataset;
+ if(d.open){closeChat(); detail(M[d.open]);}
+ else if(d.cat){
+  cat=d.cat;
+  document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x==b));
+  render();
+ }else if(d.size){
+  b.parentNode.style.setProperty('--s',d.size);
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+  const pr=$('#pr'); pr.textContent=rp(+pr.dataset.base+d.size*6000);
+  if(!still.matches) pr.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],250);
+ }else if(d.star){
+  memo[d.id]=+d.star;
+  try{localStorage.setItem('rate'+d.id,d.star)}catch(e){}
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.star<=+d.star));
+  $('#thx').textContent='Kamu memberi '+d.star+' bintang.';
+  if(!still.matches) b.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],300);
+ }else if(d.ask) ask(d.ask);
+ else if(d.chat||d.nav==2) openChat();
+ else if(d.nav){
+  const n=+d.nav; closeChat();
+  document.querySelectorAll('nav button').forEach((x,i)=>i==n?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  $('#scroll').scrollTo({top:n?$('#chips').offsetTop-80:0,behavior:still.matches?'auto':'smooth'});
+ }
+});
+
+let ticking;
+$('#body').addEventListener('scroll',()=>{
+ if(ticking||still.matches) return;
+ ticking=requestAnimationFrame(()=>{
+  const p=$('#px'); if(p) p.style.transform=`translateY(${Math.min($('#body').scrollTop,250)*.35}px)`;
+  ticking=0;
+ });
+},{passive:true});
+
+// geser ke bawah untuk menutup
+const grab=$('#grab'), sheet=$('#sheet'); let y0=null, dy=0;
+grab.onpointerdown=e=>{y0=e.clientY; dy=0; grab.setPointerCapture(e.pointerId); sheet.style.transition='none';};
+grab.onpointermove=e=>{if(y0===null) return; dy=Math.max(0,e.clientY-y0); sheet.style.transform=`translateY(${dy}px)`;};
+grab.onpointerup=grab.onpointercancel=()=>{
+ if(y0===null) return;
+ y0=null; sheet.style.transition='';
+ if(dy>110) close(); else sheet.style.transform='';
+};
+$('#x').onclick=$('#back').onclick=close;
+addEventListener('keydown',e=>e.key=='Escape'&&(app.classList.contains('opened')?close():closeChat()));
+$('#find').onclick=()=>{const q=$('#q'); q.classList.toggle('on'); if(q.classList.contains('on')) q.focus(); else{q.value=''; render();}};
+$('#q').oninput=render;
+document.addEventListener('touchstart',()=>{},{passive:true}); // aktifkan :active di iOS
+render();
+setTimeout(intro,500);
+</script>
+</body>
+</html>
